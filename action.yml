@@ -319,6 +319,7 @@ runs:
       shell: bash
       run: |
         docker exec -u www-data web php bin/console cache:warmup --env=dev
+        docker exec -u www-data web php bin/console cache:warmup --env=test
         docker exec -u www-data web php vendor/bin/phpstan analyse --memory-limit=2G --no-progress
 
     - name: Slack - Exécution des tests PHPUnit
